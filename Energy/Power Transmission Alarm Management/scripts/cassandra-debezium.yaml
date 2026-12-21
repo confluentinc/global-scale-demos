@@ -1,0 +1,18 @@
+cluster_name: 'Test Cluster'
+num_tokens: 16
+partitioner: org.apache.cassandra.dht.Murmur3Partitioner
+data_file_directories:
+    - /var/lib/cassandra/data
+commitlog_directory: /var/lib/cassandra/commitlog
+commitlog_sync: periodic
+commitlog_segment_size_in_mb: 2
+commitlog_sync_period_in_ms: 1000
+cdc_enabled: true
+cdc_raw_directory: /var/lib/cassandra/cdc_raw
+saved_caches_directory: /var/lib/cassandra/saved_caches
+hints_directory: /var/lib/cassandra/hints
+endpoint_snitch: SimpleSnitch
+seed_provider:
+  - class_name: org.apache.cassandra.locator.SimpleSeedProvider
+    parameters:
+      - seeds: "127.0.0.1:7000"

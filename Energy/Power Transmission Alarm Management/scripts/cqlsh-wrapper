@@ -1,0 +1,11 @@
+#!/bin/sh
+# Wrapper so cqlsh works regardless of shell type (interactive/login/
+# non-login/ssh one-liners). CQLSH_PYTHON points cqlsh.py at the venv's
+# modern interpreter (for a modern cassandra-driver), but cqlshlib itself is
+# installed by the Cassandra deb package into the system Python's
+# dist-packages, not pip-installable into the venv - PYTHONPATH bridges
+# that gap.
+export CQLSH_NO_BUNDLED=true
+export CQLSH_PYTHON=/home/ubuntu/venv/bin/python3
+export PYTHONPATH=/usr/lib/python3/dist-packages
+exec /usr/bin/cqlsh "$@"
