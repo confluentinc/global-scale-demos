@@ -1,0 +1,18 @@
+[Unit]
+Description=Power alarm demo - Debezium Cassandra CDC connector
+After=cassandra.service network-online.target
+Wants=cassandra.service network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/debezium-cassandra
+ExecStartPre=/root/debezium-cassandra/tools/fix_stale_offset.sh
+ExecStart=/root/debezium-cassandra/start-debezium.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:/root/debezium-cassandra/debezium.log
+StandardError=append:/root/debezium-cassandra/debezium.log
+
+[Install]
+WantedBy=multi-user.target
