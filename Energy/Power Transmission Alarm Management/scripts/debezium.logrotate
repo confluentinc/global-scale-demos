@@ -1,0 +1,24 @@
+# Installed at /etc/logrotate.d/debezium on the EC2 host.
+#
+# debezium.log grew unbounded to 30GB+ in the hand-run version of this demo
+# (DEBUG-level logging, left running for weeks with no rotation). This caps
+# it: rotate at 200MB, keep 3 compressed generations, check hourly via cron's
+# default daily logrotate run plus `size` so it doesn't wait a full day to
+# act on a fast-growing file.
+/root/debezium-cassandra/debezium.log {
+    size 200M
+    rotate 3
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+
+/home/ubuntu/producer/generator.log {
+    size 100M
+    rotate 3
+    compress
+    missingok
+    notifempty
+    copytruncate
+}

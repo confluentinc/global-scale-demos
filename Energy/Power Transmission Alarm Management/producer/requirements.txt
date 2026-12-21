@@ -1,0 +1,2 @@
+confluent-kafka>=2.4.0
+cassandra-driver>=3.29.0
