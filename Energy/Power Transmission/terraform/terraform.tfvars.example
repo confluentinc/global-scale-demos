@@ -1,0 +1,21 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored by
+# default in this folder (see ../.gitignore) - never commit real credentials.
+
+confluent_cloud_api_key    = "replace-with-org-level-api-key"
+confluent_cloud_api_secret = "replace-with-org-level-api-secret"
+
+key_pair_name         = "my-existing-ec2-keypair"
+ssh_private_key_path  = "/absolute/path/to/my-existing-ec2-keypair.pem"
+ssh_ingress_cidr      = "0.0.0.0/0" # narrow this to your IP/32 in anything but a quick throwaway
+
+# Uncomment to deploy into an existing named VPC/subnet instead of the
+# account's default VPC:
+# use_default_vpc = false
+# vpc_name        = "my-vpc"
+# subnet_name     = "my-public-subnet"
+
+# Generator tuning - see ../README.md's "--count / --duplicate-rate tradeoff"
+# section before changing these.
+# generator_count            = 1500
+# generator_duplicate_rate   = 0.10
+# generator_interval_seconds = 20
